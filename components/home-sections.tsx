@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/button-link";
 import { ProjectCard } from "@/components/project-card";
 import { CapabilityMap } from "@/components/capability-map";
+import { HeroVisual } from "@/components/hero-scene/hero-visual";
 import type { Capability, Metric, Role } from "@/lib/pages";
 import { getAsset, getProject, isApproved, type ProjectVisual } from "@/lib/projects";
 import type { Action } from "@/lib/content";
@@ -38,15 +39,7 @@ export function Hero({ hero }: { hero: Home["hero"] }) {
         </div>
 
         <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:left-[38%] lg:-z-10">
-          <Image
-            src={art.url}
-            alt={art.alt}
-            width={art.width}
-            height={art.height}
-            priority
-            sizes="(min-width: 1024px) 62vw, 100vw"
-            className="aspect-[16/10] w-full rounded-image object-cover object-right lg:aspect-auto lg:h-full lg:rounded-none"
-          />
+          <HeroVisual src={art.url} alt={art.alt} width={art.width} height={art.height} />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-background to-transparent lg:block"
