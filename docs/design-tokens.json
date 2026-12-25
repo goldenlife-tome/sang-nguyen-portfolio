@@ -1,0 +1,39 @@
+{
+  "status": "proposed",
+  "color": {
+    "canvas": "#F7F8FA",
+    "porcelain": "#FAF9F6",
+    "ink": "#080F1F",
+    "muted": "#475569",
+    "accent": "#245BFF",
+    "cyan": "#49DFFF",
+    "border": "#DCE2EA",
+    "darkSurface": "#101C32",
+    "darkText": "#F7F8FA"
+  },
+  "typography": {
+    "display": "Manrope",
+    "body": "1rem",
+    "fallback": "system-ui, sans-serif",
+    "headlineDesktop": "clamp(3rem, 6vw, 6.25rem)",
+    "headlineMobile": "clamp(2.25rem, 8vw, 3.25rem)",
+    "lineHeight": 1.6
+  },
+  "layout": {
+    "maxWidth": "1440px",
+    "readingWidth": "72ch",
+    "pagePaddingDesktop": "clamp(2rem, 5vw, 5rem)",
+    "pagePaddingMobile": "1.25rem",
+    "sectionGap": "clamp(4rem, 10vw, 9rem)",
+    "radiusCard": "1rem",
+    "radiusImage": "0.75rem"
+  },
+  "motion": {
+    "fastMs": 160,
+    "normalMs": 240,
+    "revealMs": 600,
+    "maxStaggerMs": 80,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "reducedMotion": "Disable movement and reveal all content immediately"
+  }
+}
