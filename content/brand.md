@@ -1,98 +1,40 @@
 # Personal Brand Guidelines
 
 ## Identity
+- Name: Sang Nguyen
+- Professional positioning: Technology & Business Transformation Professional
+- Experience: 7+ years (supplied profile)
+- Location: Hanoi, Vietnam (confirm)
 
-- Full Name: Sang Nguyen
-- Professional Positioning: Technology & Business Transformation Professional
-- Experience: 7+ years
-- Location: Hanoi, Vietnam
+## Mission
+Help organizations transform complex business challenges into practical, scalable, and intelligent digital solutions.
 
-## Brand Mission
-
-Help organizations transform complex business challenges
-into practical, scalable, and intelligent digital solutions.
-
-## Signature Headline
-
+## Signature headline
 Turning business complexity into intelligent digital solutions.
 
-## Professional Introduction
+## Introduction
+I bridge business strategy and technology through enterprise applications, intelligent automation, cloud architecture, and connected systems.
 
-I bridge business strategy and technology through enterprise
-applications, intelligent automation, cloud architecture,
-and connected systems.
+## Technical foundations
+Microsoft Power Platform and C#/.NET engineering.
 
-## Technical Foundations
+## Complementary expertise
+Azure cloud, AI and intelligent automation, enterprise APIs and integration, data and analytics, DevOps/ALM/governance, Microsoft 365 and digital workplace.
 
-- Microsoft Power Platform
-- C# and .NET Engineering
+## Audience
+Recruiters, hiring managers, business and technology leaders, international clients, enterprise organizations and professional collaborators.
 
-## Complementary Expertise
+## Brand personality and voice
+Strategic, innovative, analytical, approachable, reliable and forward-thinking. Professional but human, confident without exaggeration, business-outcome focused, technically credible, concise and authentic.
 
-- Azure Cloud Architecture
-- AI and Intelligent Automation
-- Enterprise API and System Integration
-- Data and Analytics Engineering
-- DevOps, ALM and Governance
-- Microsoft 365 and Digital Workplace
+## Values
+Business impact, technical excellence, continuous improvement, practical innovation, reliability and human-centered technology.
 
-## Target Audience
+## Creative direction
+Human-centered technology: professional sophistication, architectural precision, modern technology and personal warmth. Premium, distinctive, immersive and intentionally designed.
 
-- Recruiters and hiring managers
-- Business and technology leaders
-- International clients
-- Enterprise organizations
-- Potential professional collaborators
+## Content rules
+Focus on real business problems and outcomes. Never fabricate achievements, clients, qualifications or testimonials. Distinguish conceptual artwork from real screenshots. Protect confidential client information. Avoid generic buzzwords.
 
-## Brand Personality
-
-- Strategic
-- Innovative
-- Analytical
-- Approachable
-- Reliable
-- Forward-thinking
-
-## Communication Style
-
-- Professional but human
-- Confident without exaggeration
-- Clear and meaningful
-- Business-outcome focused
-- Technically credible
-- Concise and authentic
-
-## Core Brand Values
-
-- Business impact
-- Technical excellence
-- Continuous improvement
-- Practical innovation
-- Reliability
-- Human-centered technology
-
-## Creative Direction
-
-Concept: Human-centered technology.
-
-The visual identity should combine professional sophistication,
-architectural precision, modern technology, and personal warmth.
-
-The website should feel premium, distinctive, immersive,
-and intentionally designed.
-
-## Content Rules
-
-- Focus on solving real business problems.
-- Explain outcomes alongside technical implementation.
-- Use authentic professional experiences.
-- Never fabricate achievements, clients, or qualifications.
-- Distinguish conceptual illustrations from actual screenshots.
-- Protect confidential client information.
-- Avoid unnecessary buzzwords and generic marketing language.
-
-## Desired Visitor Impression
-
-A versatile technology professional who understands business
-needs, designs reliable technical solutions, and connects
-multiple technologies to achieve meaningful outcomes.
+## Review
+Positioning confirmed; headline, target audiences and creative direction are proposed. Confirm before release.
