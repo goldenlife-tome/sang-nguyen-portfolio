@@ -1,42 +1,35 @@
 # Sang Nguyen — Personal Portfolio
 
-## Professional Identity
+A static, content-driven portfolio built with Next.js, React, TypeScript, and Tailwind CSS.
 
-Technology & Business Transformation Professional
+## Requirements
 
-## Project Overview
+- Node.js 20.9 or newer
+- npm
 
-A modern personal portfolio showcasing my professional
-experience, technical expertise, enterprise solutions,
-and approach to business transformation.
+## Run locally
 
-## Objectives
+```powershell
+npm install
+npm run dev
+```
 
-- Establish a distinctive professional personal brand.
-- Showcase authentic projects and measurable achievements.
-- Deliver a premium, visually engaging user experience.
-- Build responsive, accessible and performant interfaces.
-- Use free development tools and hosting services.
+Open `http://localhost:3000`.
 
-## Planned Technology Stack
+## Production build
 
-- Next.js
-- TypeScript
-- Tailwind CSS
-- Motion
-- Lucide Icons
+```powershell
+npm run build
+npm run start
+```
 
-## Development Roadmap
+The production server listens on `http://localhost:3000`.
 
-- [x] Repository creation
-- [x] Professional positioning
-- [ ] Content preparation
-- [ ] Visual asset preparation
-- [ ] Design system
-- [ ] Frontend development
-- [ ] Testing and optimization
-- [ ] Deployment
+## Validation
 
-## Project Status
+```powershell
+npm run typecheck
+npm run build
+```
 
-Planning and content preparation.
+Development and production builds use webpack to avoid Windows file-lock errors with the Turbopack cache.

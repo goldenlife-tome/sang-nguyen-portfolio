@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    agentUpgrade: false,
+  },
   images: {
     formats: ["image/webp"],
     qualities: [75, 85],
