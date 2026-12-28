@@ -25,7 +25,7 @@ export default function ProjectsPage() {
           <ul className="grid gap-x-8 gap-y-16 md:grid-cols-2">
             {featured.map((project, index) => (
               <li key={project.slug} className={index === 0 ? "md:col-span-2" : undefined}>
-                <ProjectCard project={project} size={index === 0 ? "large" : "small"} priority={index === 0} />
+                <ProjectCard project={project} />
               </li>
             ))}
           </ul>

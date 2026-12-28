@@ -22,6 +22,7 @@ export interface CameraConfig {
   start: Pose;
   end: Pose;
   intro: { start: number; duration: number };
+  orbit?: { start: number; radiansPerSecond: number };
   driftStart: number;
   drift: { azimuth: number; elevation: number; period: number };
   parallax: { azimuth: number; elevation: number };
@@ -42,7 +43,7 @@ interface CameraRigProps {
   quality: QualitySettings;
 }
 
-/** Product-cinematography camera: scripted intro, slow drift, and damped pointer parallax. */
+/** Product-cinematography camera: scripted intro, optional orbit, drift, and pointer parallax. */
 export function CameraRig({ clock, config, quality }: CameraRigProps) {
   const camera = useThree((state) => state.camera) as THREE.PerspectiveCamera;
   const size = useThree((state) => state.size);
@@ -85,6 +86,11 @@ export function CameraRig({ clock, config, quality }: CameraRigProps) {
     const distance = fitted * lerp(config.start.distance, config.end.distance, intro);
 
     if (!clock.reducedMotion) {
+      if (config.orbit) {
+        const orbitTime = Math.max(0, t - config.orbit.start);
+        azimuth += (orbitTime * config.orbit.radiansPerSecond) % (Math.PI * 2);
+      }
+
       const drift = smoothstep(config.driftStart, config.driftStart + 3, t);
       const phase = (t * Math.PI * 2) / config.drift.period;
       azimuth += Math.sin(phase) * config.drift.azimuth * drift;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Assembly } from "@/components/scene3d/assembly";
 import { Conduit } from "@/components/scene3d/conduit";
 import { DataPulse } from "@/components/scene3d/data-pulse";
@@ -10,17 +10,32 @@ import { roundedPath } from "@/components/scene3d/paths";
 import { SceneCanvas } from "@/components/scene3d/scene-canvas";
 import { StudioEnvironment } from "@/components/scene3d/studio-environment";
 import type { QualitySettings, SceneClock, SceneComponentProps } from "@/components/scene3d/types";
+import * as THREE from "three";
+import { FactoryLine } from "./factory-line";
 import {
   HERO_BRIDGES,
   HERO_CAMERA,
   HERO_CAUSTICS,
   HERO_CONDUITS,
+  HERO_FOUNDATION,
   HERO_LEVELS,
   HERO_PULSES,
   type LevelSpec,
   type PlatformSpec,
+  type TowerSpec,
 } from "./hero-config";
-import { IntelligenceCore } from "./intelligence-core";
+import { ArchitectureSpine } from "./architecture-spine";
+
+const TOWER_MATERIALS: Record<TowerSpec["glass"], keyof StudioMaterials> = {
+  clear: "glassThick",
+  lite: "glassLite",
+  workflow: "workflowGlass",
+  service: "serviceGlass",
+  cloud: "cloudGlass",
+  analytics: "analyticsGlass",
+  workplace: "workplaceGlass",
+  intelligence: "intelligenceGlass",
+};
 
 interface SharedProps {
   clock: SceneClock;
@@ -28,15 +43,42 @@ interface SharedProps {
   quality: QualitySettings;
 }
 
-function Platform({ spec, clock, materials, quality }: SharedProps & { spec: PlatformSpec }) {
+function BridgeRailings({ spec, material }: { spec: PlatformSpec; material: THREE.Material }) {
+  const rail = useMemo(() => new THREE.BoxGeometry(spec.size[0] - 0.08, 0.045, 0.035), [spec.size]);
+  useEffect(() => () => rail.dispose(), [rail]);
+  const railY = spec.position[1] + spec.size[1] / 2 + 0.055;
+  const railOffset = spec.size[2] / 2 - 0.025;
+
+  return (
+    <>
+      {[-1, 1].map((side) => (
+        <mesh
+          key={side}
+          position={[spec.position[0], railY, spec.position[2] + side * railOffset]}
+          geometry={rail}
+          material={material}
+        />
+      ))}
+    </>
+  );
+}
+
+function Platform({
+  spec,
+  clock,
+  materials,
+  quality,
+  material = "glassThin",
+}: SharedProps & { spec: PlatformSpec; material?: keyof StudioMaterials }) {
   return (
     <Assembly clock={clock} from={spec.from} start={spec.start} duration={spec.duration}>
       <GlassPlatform
         position={spec.position}
         size={spec.size}
-        material={materials.glassThin}
+        material={materials[material]}
         segments={quality.bevelSegments}
       />
+      {spec.railing && <BridgeRailings spec={spec} material={materials.brushed} />}
     </Assembly>
   );
 }
@@ -56,7 +98,8 @@ function Level({ spec, clock, materials, quality }: SharedProps & { spec: LevelS
           clock={clock}
           base={tower.base}
           size={tower.size}
-          material={tower.glass === "lite" ? materials.glassLite : materials.glassThick}
+          material={materials[TOWER_MATERIALS[tower.glass]]}
+          frameMaterial={materials.brushed}
           grow={tower.grow}
           segments={quality.bevelSegments}
         />
@@ -64,7 +107,7 @@ function Level({ spec, clock, materials, quality }: SharedProps & { spec: LevelS
       {spec.platforms.map((platform) => (
         <Platform key={platform.id} spec={platform} clock={clock} materials={materials} quality={quality} />
       ))}
-      {spec.core && <IntelligenceCore clock={clock} spec={spec.core} materials={materials} quality={quality} />}
+      {spec.core && <ArchitectureSpine clock={clock} spec={spec.core} materials={materials} quality={quality} />}
       {spec.child && <Level spec={spec.child} clock={clock} materials={materials} quality={quality} />}
     </Assembly>
   );
@@ -93,7 +136,11 @@ function HeroComposition({ clock, quality }: Omit<SharedProps, "materials">) {
         causticsAppearAt={3}
       />
 
+      <Platform spec={HERO_FOUNDATION} clock={clock} materials={materials} quality={quality} material="foundation" />
+
       <Level spec={HERO_LEVELS} clock={clock} materials={materials} quality={quality} />
+
+      <FactoryLine clock={clock} materials={materials} />
 
       {HERO_BRIDGES.map((bridge) => (
         <Platform key={bridge.id} spec={bridge} clock={clock} materials={materials} quality={quality} />

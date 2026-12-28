@@ -27,7 +27,7 @@ type Status = "idle" | "loading" | "ready" | "fallback";
 
 interface SceneViewportProps {
   Scene: SceneComponent;
-  /** Static artwork shown while loading, when WebGL is unavailable, or on failure. */
+  /** Placeholder shown beneath the scene while WebGL initializes. */
   fallback: ReactNode;
   /** Timeline second at which the composition is complete (used for reduced motion). */
   completeAt: number;
@@ -35,8 +35,7 @@ interface SceneViewportProps {
 }
 
 /**
- * Client-only host for a procedural 3D scene. The page stays usable without it:
- * the fallback artwork is always rendered underneath and the canvas fades in on top.
+ * Client-only host for a procedural 3D scene. The canvas fades in over its placeholder.
  */
 export function SceneViewport({ Scene, fallback, completeAt, className = "" }: SceneViewportProps) {
   const container = useRef<HTMLDivElement>(null);
@@ -59,17 +58,10 @@ export function SceneViewport({ Scene, fallback, completeAt, className = "" }: S
     const onChange = () => setReducedMotion(query.matches);
     query.addEventListener("change", onChange);
     setQuality(detectQuality());
-
-    const start = () => setStatus((current) => (current === "idle" ? "loading" : current));
-    const hasIdle = typeof window.requestIdleCallback === "function";
-    const idle = hasIdle
-      ? window.requestIdleCallback(start, { timeout: 1200 })
-      : window.setTimeout(start, 200);
+    setStatus("loading");
 
     return () => {
       query.removeEventListener("change", onChange);
-      if (hasIdle) window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
     };
   }, []);
 
@@ -108,11 +100,19 @@ export function SceneViewport({ Scene, fallback, completeAt, className = "" }: S
   return (
     <div ref={container} className={`relative overflow-hidden ${className}`}>
       <div className="absolute inset-0">{fallback}</div>
+      {status === "fallback" && (
+        <div
+          role="status"
+          className="absolute inset-0 grid place-items-center bg-background px-6 text-center text-sm text-muted-foreground"
+        >
+          The interactive 3D scene could not be loaded.
+        </div>
+      )}
 
       {mounted && quality && (
         <div
           aria-hidden="true"
-          className={`absolute inset-0 transition-opacity duration-1000 motion-reduce:transition-none ${
+          className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${
             status === "ready" ? "opacity-100" : "opacity-0"
           }`}
         >

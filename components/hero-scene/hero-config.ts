@@ -2,10 +2,14 @@ import type { CameraConfig } from "@/components/scene3d/camera-rig";
 import type { CausticPatch } from "@/components/scene3d/studio-environment";
 import type { Vec3 } from "@/components/scene3d/types";
 
-/** Timeline second at which the opening assembly is complete. */
-export const HERO_COMPLETE_AT = 10;
+/** Timeline point after the bridges and service connections have finished assembling. */
+export const HERO_BUILD_COMPLETE_AT = 5.8;
+export const HERO_OPERATION_START = 7;
+/** Timeline point used to show a fully built, active scene for reduced motion. */
+export const HERO_COMPLETE_AT = 11;
+export const HERO_FACTORY_START = HERO_OPERATION_START + 1.7;
 
-type GlassKind = "clear" | "lite";
+type GlassKind = "clear" | "lite" | "workflow" | "service" | "cloud" | "analytics" | "workplace" | "intelligence";
 
 export interface SlabSpec {
   position: Vec3;
@@ -30,6 +34,7 @@ export interface PlatformSpec {
   from: Vec3;
   start: number;
   duration: number;
+  railing?: boolean;
 }
 
 export interface LevelSpec {
@@ -51,125 +56,119 @@ export interface CoreSpec {
   grow: { from: number; start: number; duration: number };
 }
 
-/** Foundation level 3: plinth that carries the cobalt intelligence core. */
-const PLINTH: LevelSpec = {
-  id: "plinth",
-  offset: [0.15, 0.55, 0],
-  start: 0.6,
-  duration: 2.4,
-  slab: { position: [0.6, 0.7, -0.3], size: [2.4, 0.28, 2.2] },
-  towers: [],
-  platforms: [],
+/** A dark, wider plinth gives the glass factory a grounded architectural base. */
+export const HERO_FOUNDATION: PlatformSpec = {
+  id: "foundation-plinth",
+  position: [0, -0.07, 0],
+  size: [10.5, 0.22, 6.1],
+  from: [0, -0.55, 0],
+  start: 0,
+  duration: 1.5,
+};
+
+/** A connected digital factory: one site plane supports the control tower and glass work cells. */
+export const HERO_LEVELS: LevelSpec = {
+  id: "digital-factory",
+  offset: [0, 0.25, 0],
+  start: 0,
+  duration: 1.8,
+  slab: { position: [0, 0.14, 0], size: [10, 0.28, 5.8] },
+  towers: [
+    {
+      id: "azure-services",
+      base: [3.25, 0.28, -1.4],
+      size: [1.1, 1.05, 2.55],
+      glass: "cloud",
+      grow: { from: 0.42, start: 1.6, duration: 1.8 },
+    },
+    {
+      id: "data-analytics",
+      base: [2.95, 0.28, 1.15],
+      size: [1.35, 1.15, 1.8],
+      glass: "analytics",
+      grow: { from: 0.45, start: 1.9, duration: 1.6 },
+    },
+    {
+      id: "automation-workflows",
+      base: [-0.65, 0.28, 1.65],
+      size: [1.4, 0.9, 1.45],
+      glass: "intelligence",
+      grow: { from: 0.4, start: 2.0, duration: 1.6 },
+    },
+    {
+      id: "m365-workplace",
+      base: [-3.6, 0.28, -1.4],
+      size: [1.05, 1.0, 2.05],
+      glass: "workplace",
+      grow: { from: 0.45, start: 1.8, duration: 1.7 },
+    },
+    {
+      id: "dotnet-services",
+      base: [1.8, 0.28, -0.75],
+      size: [1.35, 1.05, 2.35],
+      glass: "service",
+      grow: { from: 0.48, start: 1.7, duration: 1.8 },
+    },
+    {
+      id: "power-platform-apps",
+      base: [-2.3, 0.28, -0.75],
+      size: [1.45, 1.05, 2.0],
+      glass: "workflow",
+      grow: { from: 0.42, start: 1.9, duration: 1.7 },
+    },
+    {
+      id: "power-platform-data",
+      base: [-2.3, 0.28, 0.75],
+      size: [1.2, 0.95, 1.45],
+      glass: "workflow",
+      grow: { from: 0.4, start: 2.1, duration: 1.5 },
+    },
+  ],
+  platforms: [
+    {
+      id: "azure-cap",
+      position: [3.25, 2.88, -1.4],
+      size: [1.65, 0.12, 1.55],
+      from: [0, 0.65, 0],
+      start: 2.5,
+      duration: 1.25,
+    },
+    {
+      id: "workflow-cantilever",
+      position: [-2.15, 2.05, 0.7],
+      size: [2.8, 0.14, 1.1],
+      from: [-1.2, 0, 0],
+      start: 2.4,
+      duration: 1.4,
+      railing: true,
+    },
+  ],
   core: {
-    base: [0.6, 0.84, -0.3],
-    size: [1.2, 1.1, 5.0],
-    grow: { from: 0.8, start: 1.4, duration: 2.2 },
+    base: [0.35, 0.28, -0.2],
+    size: [1.2, 1.2, 3.8],
+    grow: { from: 0.35, start: 2.6, duration: 2.0 },
   },
 };
 
-/** Foundation level 2: mid layer with the left towers and the cantilever. */
-const MID_LAYER: LevelSpec = {
-  id: "mid-layer",
-  offset: [-0.4, 0.45, 0],
-  start: 0.3,
-  duration: 2.3,
-  slab: { position: [-0.3, 0.42, -0.1], size: [4.6, 0.28, 3.0] },
-  towers: [
-    {
-      id: "tower-b",
-      base: [-1.2, 0.56, -0.9],
-      size: [1.0, 1.0, 5.6],
-      glass: "clear",
-      grow: { from: 0.55, start: 1.7, duration: 2.0 },
-    },
-    {
-      id: "tower-c",
-      base: [-2.0, 0.56, 0.5],
-      size: [0.9, 0.9, 3.6],
-      glass: "clear",
-      grow: { from: 0.55, start: 1.9, duration: 1.8 },
-    },
-  ],
-  platforms: [
-    {
-      id: "cantilever",
-      position: [-3.25, 2.4, 0.5],
-      size: [2.9, 0.18, 1.4],
-      from: [-2.2, 0, 0],
-      start: 2.0,
-      duration: 1.7,
-    },
-  ],
-  child: PLINTH,
-};
-
-/** Foundation level 1: ground slab with the right-hand and front towers. */
-export const HERO_LEVELS: LevelSpec = {
-  id: "ground-slab",
-  offset: [0, 0.35, 0],
-  start: 0,
-  duration: 2.2,
-  slab: { position: [0.3, 0.14, 0], size: [7.8, 0.28, 4.4] },
-  towers: [
-    {
-      id: "tower-a",
-      base: [3.0, 0.28, -0.9],
-      size: [1.2, 1.1, 7.2],
-      glass: "clear",
-      grow: { from: 0.55, start: 1.6, duration: 2.3 },
-    },
-    {
-      id: "tower-d",
-      base: [2.8, 0.28, 1.0],
-      size: [1.4, 1.4, 2.4],
-      glass: "clear",
-      grow: { from: 0.5, start: 1.9, duration: 1.8 },
-    },
-    {
-      id: "tower-e",
-      base: [-0.3, 0.28, 1.85],
-      size: [1.6, 0.7, 1.2],
-      glass: "clear",
-      grow: { from: 0.5, start: 2.1, duration: 1.5 },
-    },
-    {
-      id: "tower-f",
-      base: [-3.05, 0.28, -1.2],
-      size: [0.8, 0.8, 4.4],
-      glass: "lite",
-      grow: { from: 0.55, start: 1.8, duration: 2.0 },
-    },
-  ],
-  platforms: [
-    {
-      id: "roof",
-      position: [2.8, 2.75, 1.0],
-      size: [1.9, 0.14, 1.7],
-      from: [0, 1.2, 0],
-      start: 2.4,
-      duration: 1.5,
-    },
-  ],
-  child: MID_LAYER,
-};
-
-/** Glass bridges that join previously independent structures (phase 3). */
+/** Raised walkways connect the production cells to the central control spine. */
 export const HERO_BRIDGES: PlatformSpec[] = [
   {
-    id: "bridge-left",
-    position: [-0.35, 3.5, -0.62],
-    size: [0.8, 0.14, 0.4],
-    from: [0, 0.9, 0],
+    id: "power-platform-bridge",
+    position: [-0.85, 1.9, -0.75],
+    size: [1.9, 0.12, 0.38],
+    from: [-0.8, 0.42, 0],
     start: 3.3,
-    duration: 1.3,
+    duration: 1.2,
+    railing: true,
   },
   {
-    id: "bridge-right",
-    position: [1.8, 4.4, -0.6],
-    size: [1.4, 0.14, 0.4],
-    from: [0, 0.9, 0],
+    id: "dotnet-api-bridge",
+    position: [1.35, 2.0, -0.75],
+    size: [1.45, 0.12, 0.38],
+    from: [0.8, 0.42, 0],
     start: 3.6,
-    duration: 1.3,
+    duration: 1.2,
+    railing: true,
   },
 ];
 
@@ -182,33 +181,37 @@ export interface ConduitSpec {
 }
 
 export const HERO_CONDUITS: ConduitSpec[] = [
-  { id: "core-to-front-tower", points: [[0.6, 1.6, 0.25], [0.6, 1.6, 1.0], [2.1, 1.6, 1.0]], start: 3.6, duration: 1.3 },
   {
-    id: "core-to-tall-tower",
-    points: [[1.2, 2.2, -0.5], [1.8, 2.2, -0.5], [1.8, 3.0, -0.5], [2.4, 3.0, -0.5]],
-    start: 3.9,
-    duration: 1.3,
+    id: "power-platform-to-hub",
+    points: [[-1.575, 1.35, -0.75], [-1.0, 1.35, -0.75], [-1.0, 1.35, -0.2], [-0.25, 1.35, -0.2]],
+    start: 3.8,
+    duration: 1.0,
     variant: "channel",
   },
   {
-    id: "core-to-back-tower",
-    points: [[0.0, 2.0, -0.7], [-0.35, 2.0, -0.7], [-0.35, 2.8, -0.7], [-0.7, 2.8, -0.7]],
+    id: "hub-to-dotnet",
+    points: [[0.95, 1.8, -0.2], [1.2, 1.8, -0.2], [1.2, 1.8, -0.75], [1.125, 1.8, -0.75]],
+    start: 4.0,
+    duration: 1.0,
+    variant: "channel",
+  },
+  {
+    id: "dotnet-to-azure",
+    points: [[2.475, 1.55, -0.75], [2.75, 1.55, -0.75], [2.75, 1.55, -1.4], [2.7, 1.55, -1.4]],
     start: 4.2,
-    duration: 1.1,
+    duration: 1.0,
   },
   {
-    id: "back-tower-to-slim-tower",
-    points: [[-1.7, 4.4, -0.9], [-2.2, 4.4, -0.9], [-2.2, 3.8, -0.9], [-2.65, 3.8, -0.9]],
+    id: "hub-to-analytics",
+    points: [[0.95, 1.25, 0.2], [1.35, 1.25, 0.2], [1.35, 1.25, 1.15], [2.275, 1.25, 1.15]],
     start: 4.4,
-    duration: 1.0,
+    duration: 1.05,
   },
-  { id: "slab-to-left-tower", points: [[-3.2, 0.28, 0.5], [-3.2, 1.5, 0.5], [-2.45, 1.5, 0.5]], start: 4.0, duration: 1.0 },
-  { id: "cantilever-post", points: [[-4.2, 0.0, 0.5], [-4.2, 2.31, 0.5]], start: 4.6, duration: 0.9 },
   {
-    id: "front-towers",
-    points: [[0.5, 0.9, 1.85], [1.3, 0.9, 1.85], [1.3, 0.9, 1.4], [2.1, 0.9, 1.4]],
+    id: "workflow-to-analytics",
+    points: [[0.05, 1.0, 1.65], [0.8, 1.0, 1.65], [0.8, 1.0, 1.15], [2.275, 1.0, 1.15]],
     start: 4.7,
-    duration: 1.0,
+    duration: 0.9,
     variant: "channel",
   },
 ];
@@ -221,32 +224,33 @@ export interface PulseSpec {
   reverse?: boolean;
 }
 
-/** Intelligence activation (5.5-7.5s), then quiet recurring signals. */
+/** Connections start carrying data after the architecture is fully assembled. */
 export const HERO_PULSES: PulseSpec[] = [
-  { conduit: "core-to-back-tower", activateAt: 6.0, travel: 0.9, interval: 11 },
-  { conduit: "core-to-front-tower", activateAt: 6.2, travel: 1.1, interval: 13 },
-  { conduit: "core-to-tall-tower", activateAt: 6.4, travel: 1.1, interval: 12 },
-  { conduit: "back-tower-to-slim-tower", activateAt: 6.9, travel: 0.9, interval: 11 },
-  { conduit: "front-towers", activateAt: 7.3, travel: 1.0, interval: 14, reverse: true },
+  { conduit: "power-platform-to-hub", activateAt: 9.0, travel: 0.9, interval: 4.8 },
+  { conduit: "hub-to-dotnet", activateAt: 9.3, travel: 1.1, interval: 5.4 },
+  { conduit: "dotnet-to-azure", activateAt: 9.6, travel: 1.0, interval: 5.8 },
+  { conduit: "hub-to-analytics", activateAt: 10.0, travel: 1.05, interval: 6.2 },
+  { conduit: "workflow-to-analytics", activateAt: 10.3, travel: 0.9, interval: 5.1, reverse: true },
 ];
 
-export const HERO_ACTIVATION = { start: 5.5, duration: 2.0 };
+export const HERO_ACTIVATION = { start: HERO_OPERATION_START, duration: 1.7 };
 
 export const HERO_CAUSTICS: CausticPatch[] = [
-  { position: [-0.6, 0.012, 3.6], size: [7.5, 3.4], strength: 0.3 },
-  { position: [-5.4, 0.012, 0.6], size: [4.2, 3.0], rotationY: 0.2, strength: 0.18 },
-  { position: [5.2, 0.012, 2.2], size: [4.6, 2.6], rotationY: -0.15, strength: 0.16 },
+  { position: [-0.4, 0.012, 2.7], size: [8.4, 3.6], strength: 0.26 },
+  { position: [-4.8, 0.012, 0.2], size: [3.8, 2.8], rotationY: 0.2, strength: 0.15 },
+  { position: [4.6, 0.012, 1.8], size: [4.0, 2.5], rotationY: -0.15, strength: 0.14 },
 ];
 
 export const HERO_CAMERA: CameraConfig = {
   fov: 26,
-  target: [0.1, 3.1, -0.2],
-  bounds: { width: 11, height: 8.4 },
-  start: { azimuth: -0.95, elevation: 0.16, distance: 1.14 },
-  end: { azimuth: -0.42, elevation: 0.2, distance: 1 },
-  intro: { start: 0, duration: 9.5 },
+  target: [0.7, 2.0, 0],
+  bounds: { width: 12.5, height: 6.2 },
+  start: { azimuth: -1.05, elevation: 0.2, distance: 1.14 },
+  end: { azimuth: -0.78, elevation: 0.31, distance: 1.02 },
+  intro: { start: 0, duration: HERO_BUILD_COMPLETE_AT },
+  orbit: { start: 0, radiansPerSecond: (Math.PI * 2) / 42 },
   driftStart: 8,
-  drift: { azimuth: 0.035, elevation: 0.012, period: 46 },
+  drift: { azimuth: 0.018, elevation: 0.009, period: 46 },
   parallax: { azimuth: 0.05, elevation: 0.02 },
   offsetX: { wide: 0.07, stacked: 0 },
 };

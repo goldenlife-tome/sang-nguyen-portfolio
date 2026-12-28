@@ -1,37 +1,22 @@
-import Image from "next/image";
 import Link from "next/link";
-import { getAsset, type ProjectVisual } from "@/lib/projects";
+import { ProjectFactoryVisual } from "@/components/project-factory-visual";
+import type { ProjectVisual } from "@/lib/projects";
 
 export function ProjectCard({
   project,
   summary,
-  size = "large",
-  priority = false,
   className = "",
 }: {
   project: ProjectVisual;
   summary?: string;
-  size?: "large" | "small";
-  priority?: boolean;
   className?: string;
 }) {
-  const cover = getAsset(project.image);
-  const sizes =
-    size === "large"
-      ? "(min-width: 1024px) 56vw, 100vw"
-      : "(min-width: 1024px) 38vw, 100vw";
-
   return (
     <article className={`group relative flex flex-col ${className}`}>
-      <div className="relative overflow-hidden rounded-image bg-surface">
-        <Image
-          src={cover.url}
-          alt={project.imageAlt}
-          width={cover.width}
-          height={cover.height}
-          sizes={sizes}
-          priority={priority}
-          className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+      <div className="relative aspect-[16/10] overflow-hidden rounded-image border border-border/80 bg-surface">
+        <ProjectFactoryVisual
+          project={project}
+          className="block h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
         />
       </div>
       <div className="mt-5 flex flex-col gap-2">

@@ -1,26 +1,24 @@
-import Image from "next/image";
 import { ButtonLink } from "@/components/button-link";
 import { ProjectCard } from "@/components/project-card";
 import { CapabilityMap } from "@/components/capability-map";
 import { HeroVisual } from "@/components/hero-scene/hero-visual";
 import type { Capability, Metric, Role } from "@/lib/pages";
-import { getAsset, getProject, isApproved, type ProjectVisual } from "@/lib/projects";
+import { getProject, isApproved, type ProjectVisual } from "@/lib/projects";
 import type { Action } from "@/lib/content";
 
 type Home = ReturnType<typeof import("@/lib/pages").getHome>;
 
 export function Hero({ hero }: { hero: Home["hero"] }) {
-  const art = getAsset("/images/branding/hero-connected-intelligence.webp");
   const [primary, ...others] = hero.actions;
 
   return (
-    <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-background">
-      <div className="container-page relative grid items-center gap-10 pt-12 pb-10 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-12 lg:py-20">
+    <section aria-labelledby="hero-heading" className="hero-surface relative isolate overflow-hidden">
+      <div className="container-page relative grid items-center gap-10 pt-12 pb-10 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-12 lg:py-10">
         <div className="hero-enter relative z-10 flex flex-col items-start gap-6 lg:col-span-6 xl:col-span-5">
           <p className="text-sm font-semibold text-primary">
             {hero.name} — {hero.title}
           </p>
-          <h1 id="hero-heading" className="text-display text-[clamp(2.5rem,6vw,5rem)]">
+          <h1 id="hero-heading" className="text-display text-[clamp(2.5rem,4.2vw,3.75rem)]">
             {hero.headline}
           </h1>
           <div className="flex flex-col gap-4 text-lead text-muted-foreground">
@@ -38,12 +36,8 @@ export function Hero({ hero }: { hero: Home["hero"] }) {
           </div>
         </div>
 
-        <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:left-[38%] lg:-z-10">
-          <HeroVisual src={art.url} alt={art.alt} width={art.width} height={art.height} />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-background to-transparent lg:block"
-          />
+        <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:left-[38%] lg:z-0 lg:flex lg:items-center">
+          <HeroVisual />
         </div>
       </div>
     </section>
@@ -137,7 +131,6 @@ export function FeaturedWork({ work }: { work: Home["work"] }) {
               key={project.slug}
               project={project}
               summary={item.description}
-              size={index === 0 ? "large" : "small"}
               className={
                 index === 0
                   ? "reveal lg:col-span-8"

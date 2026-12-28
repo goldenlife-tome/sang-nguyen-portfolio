@@ -2,27 +2,27 @@ import type { QualitySettings, SceneClock } from "./types";
 
 const HIGH: QualitySettings = {
   tier: "high",
-  dpr: [1, 2],
-  fpsCap: null,
-  transmissionScale: 1,
-  contactShadowResolution: 1024,
-  envResolution: 256,
-  tubeRadialSegments: 16,
-  tubeSegmentsPerUnit: 48,
-  bevelSegments: 6,
+  dpr: [1, 1.35],
+  fpsCap: 30,
+  transmissionScale: 0.75,
+  contactShadowResolution: 512,
+  envResolution: 128,
+  tubeRadialSegments: 12,
+  tubeSegmentsPerUnit: 36,
+  bevelSegments: 4,
   parallax: true,
 };
 
 const LOW: QualitySettings = {
   tier: "low",
-  dpr: [1, 1.25],
+  dpr: [1, 1],
   fpsCap: 30,
-  transmissionScale: 0.5,
-  contactShadowResolution: 512,
-  envResolution: 128,
-  tubeRadialSegments: 8,
-  tubeSegmentsPerUnit: 24,
-  bevelSegments: 3,
+  transmissionScale: 0.35,
+  contactShadowResolution: 256,
+  envResolution: 96,
+  tubeRadialSegments: 6,
+  tubeSegmentsPerUnit: 18,
+  bevelSegments: 2,
   parallax: false,
 };
 

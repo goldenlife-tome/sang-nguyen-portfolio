@@ -107,8 +107,8 @@ function SoftShadow() {
     canvas.height = 256;
     const ctx = canvas.getContext("2d")!;
     const gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-    gradient.addColorStop(0, "rgba(28,43,77,0.30)");
-    gradient.addColorStop(0.55, "rgba(28,43,77,0.12)");
+    gradient.addColorStop(0, "rgba(25,107,164,0.3)");
+    gradient.addColorStop(0.55, "rgba(25,107,164,0.12)");
     gradient.addColorStop(1, "rgba(28,43,77,0)");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, 256, 256);
@@ -172,24 +172,24 @@ export function StudioEnvironment({
       <fog attach="fog" args={[STUDIO_BACKGROUND, 40, 90]} />
 
       <Environment resolution={quality.envResolution} frames={1} environmentIntensity={1}>
-        <color attach="background" args={["#c9ced6"]} />
+        <color attach="background" args={["#5b7190"]} />
         {/* Large soft key from upper left */}
-        <Lightformer form="rect" intensity={3.2} color="#fff7ec" position={[-9, 9, 6]} scale={[16, 10, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={3.1} color="#c6dcff" position={[-9, 9, 6]} scale={[16, 10, 1]} target={[0, 0, 0]} />
         {/* Overhead diffuser */}
-        <Lightformer form="rect" intensity={1.6} color="#ffffff" position={[0, 14, 0]} scale={[18, 12, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={1.6} color="#e9f4ff" position={[0, 14, 0]} scale={[18, 12, 1]} target={[0, 0, 0]} />
         {/* Cool fill from the right */}
-        <Lightformer form="rect" intensity={1.3} color="#dbe9ff" position={[12, 4, 5]} scale={[8, 10, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={1.7} color="#519bff" position={[12, 4, 5]} scale={[8, 10, 1]} target={[0, 0, 0]} />
         {/* Rim strips for glass edges */}
-        <Lightformer form="rect" intensity={3.6} color="#c8f2ff" position={[8, 5, -9]} scale={[2.2, 14, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={2.6} color="#ffffff" position={[-10, 3, -6]} scale={[1.6, 12, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={3.8} color="#48f1db" position={[8, 5, -9]} scale={[2.2, 14, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={2.8} color="#93a9ff" position={[-10, 3, -6]} scale={[1.6, 12, 1]} target={[0, 0, 0]} />
         {/* Dark flags give clear glass its edge definition */}
-        <Lightformer form="rect" intensity={1} color="#1b2438" position={[0, 3, 12]} scale={[10, 5, 1]} target={[0, 2, 0]} />
-        <Lightformer form="rect" intensity={1} color="#27324a" position={[-13, 1, -2]} scale={[3, 6, 1]} target={[0, 2, 0]} />
+        <Lightformer form="rect" intensity={1.25} color="#111d32" position={[0, 3, 12]} scale={[10, 5, 1]} target={[0, 2, 0]} />
+        <Lightformer form="rect" intensity={1.15} color="#1b2b45" position={[-13, 1, -2]} scale={[3, 6, 1]} target={[0, 2, 0]} />
       </Environment>
 
-      <directionalLight position={[-8, 12, 9]} intensity={1.5} color="#fff3e2" />
-      <directionalLight position={[9, 6, -7]} intensity={1.1} color="#cdefff" />
-      <hemisphereLight args={["#ffffff", "#e7e2da", 0.45]} />
+      <directionalLight position={[-8, 12, 9]} intensity={2} color="#accbff" />
+      <directionalLight position={[9, 6, -7]} intensity={1.65} color="#52ddff" />
+      <hemisphereLight args={["#d9edff", "#080d1a", 0.55]} />
 
       <SoftShadow />
 

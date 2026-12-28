@@ -1,15 +1,28 @@
 {
-  "status": "proposed",
+  "status": "color-palette-implemented",
   "color": {
-    "canvas": "#F7F8FA",
-    "porcelain": "#FAF9F6",
-    "ink": "#080F1F",
-    "muted": "#475569",
-    "accent": "#245BFF",
-    "cyan": "#49DFFF",
-    "border": "#DCE2EA",
-    "darkSurface": "#101C32",
-    "darkText": "#F7F8FA"
+    "canvas": "#07111F",
+    "surface": "#0D1B2E",
+    "foreground": "#EDF5FF",
+    "muted": "#A4B5CB",
+    "primary": "#57DCFF",
+    "primaryForeground": "#06121E",
+    "accent": "#66F3D0",
+    "border": "#223750",
+    "darkSurface": "#040914",
+    "darkText": "#EAF3FF",
+    "darkMuted": "#A0B4CD",
+    "darkBorder": "#1D304A",
+    "glass": {
+      "foundation": "#102039",
+      "solutionArchitecture": "#5578FF",
+      "workflow": "#35BDB2",
+      "services": "#7394FF",
+      "cloud": "#55B8EE",
+      "analytics": "#F0B857",
+      "workplace": "#A99AEF",
+      "intelligence": "#C19CFF"
+    }
   },
   "typography": {
     "display": "Manrope",

@@ -9,7 +9,7 @@ import { bell, easeInOutCubic, easeInOutSine, lerp, segment } from "@/components
 import type { QualitySettings, SceneClock } from "@/components/scene3d/types";
 import { HERO_ACTIVATION, type CoreSpec } from "./hero-config";
 
-interface IntelligenceCoreProps {
+interface ArchitectureSpineProps {
   clock: SceneClock;
   spec: CoreSpec;
   materials: StudioMaterials;
@@ -17,10 +17,9 @@ interface IntelligenceCoreProps {
 }
 
 /**
- * Dominant cobalt prism. Opaque interior elements are refracted through the glass,
- * giving it optical depth; the activation sequence drives a light pulse through them.
+ * The central architecture spine uses glass, visible floor plates and an illuminated core.
  */
-export function IntelligenceCore({ clock, spec, materials, quality }: IntelligenceCoreProps) {
+export function ArchitectureSpine({ clock, spec, materials, quality }: ArchitectureSpineProps) {
   const group = useRef<THREE.Group>(null);
   const glow = useRef<THREE.Mesh>(null);
   const light = useRef<THREE.PointLight>(null);
@@ -31,6 +30,9 @@ export function IntelligenceCore({ clock, spec, materials, quality }: Intelligen
     () => ({
       spine: new THREE.BoxGeometry(width * 0.5, height * 0.92, depth * 0.5),
       glow: new THREE.BoxGeometry(width * 0.62, 0.42, depth * 0.62),
+      framePost: new THREE.BoxGeometry(0.055, height, 0.055),
+      cap: new THREE.BoxGeometry(width + 0.14, 0.07, depth + 0.14),
+      floor: new THREE.BoxGeometry(width * 0.82, 0.045, depth * 0.82),
       spineMaterial: new THREE.MeshStandardMaterial({
         color: "#0a1c8f",
         emissive: new THREE.Color("#1535e8"),
@@ -46,6 +48,9 @@ export function IntelligenceCore({ clock, spec, materials, quality }: Intelligen
     () => () => {
       interior.spine.dispose();
       interior.glow.dispose();
+      interior.framePost.dispose();
+      interior.cap.dispose();
+      interior.floor.dispose();
       interior.spineMaterial.dispose();
       interior.glowMaterial.dispose();
     },
@@ -84,6 +89,32 @@ export function IntelligenceCore({ clock, spec, materials, quality }: Intelligen
     <group ref={group} position={spec.base as [number, number, number]} scale={[1, spec.grow.from, 1]}>
       <mesh position={[0, height / 2, 0]} geometry={shell} material={materials.cobalt} />
       <mesh position={[0, height / 2, 0]} geometry={interior.spine} material={interior.spineMaterial} />
+      {[-1, 1].flatMap((xSide) =>
+        [-1, 1].map((zSide) => (
+          <mesh
+            key={`spine-frame-${xSide}-${zSide}`}
+            position={[xSide * (width / 2 + 0.025), height / 2, zSide * (depth / 2 + 0.025)]}
+            geometry={interior.framePost}
+            material={materials.brushed}
+          />
+        )),
+      )}
+      {[0.04, height - 0.04].map((y, index) => (
+        <mesh
+          key={`spine-cap-${index}`}
+          position={[0, y, 0]}
+          geometry={interior.cap}
+          material={materials.brushed}
+        />
+      ))}
+      {[0.28, 0.52, 0.76].map((heightRatio, index) => (
+        <mesh
+          key={`spine-floor-${index}`}
+          position={[0, height * heightRatio, 0]}
+          geometry={interior.floor}
+          material={materials.brushed}
+        />
+      ))}
       <mesh ref={glow} geometry={interior.glow} material={interior.glowMaterial} visible={false} />
       <pointLight ref={light} position={[0, height * 0.45, 0.9]} color="#3d6bff" intensity={0} distance={9} decay={2} />
     </group>

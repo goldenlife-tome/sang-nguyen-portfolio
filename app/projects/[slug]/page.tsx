@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/button-link";
 import { Markdown } from "@/components/markdown";
+import { ProjectFactoryVisual } from "@/components/project-factory-visual";
 import { getCaseStudy } from "@/lib/case-study";
 import { getAsset, getFeaturedProjects, getProject, isApproved } from "@/lib/projects";
 
@@ -28,7 +29,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   if (!project || !isApproved(slug)) notFound();
 
   const study = getCaseStudy(slug);
-  const cover = getAsset(project.image);
   const architecture = getAsset(project.architectureImage);
   const featured = getFeaturedProjects();
   const index = featured.findIndex((item) => item.slug === slug);
@@ -59,15 +59,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
       <div className="container-page section-y flex flex-col gap-16">
         <figure>
-          <Image
-            src={cover.url}
-            alt={project.imageAlt}
-            width={cover.width}
-            height={cover.height}
-            priority
-            sizes="(min-width: 1440px) 1280px, 100vw"
-            className="h-auto w-full rounded-image"
-          />
+          <div className="relative aspect-[16/10] overflow-hidden rounded-image border border-border">
+            <ProjectFactoryVisual project={project} className="block h-full w-full" />
+          </div>
           <figcaption className="mt-3 text-sm text-muted-foreground">{project.imageDisclosure}</figcaption>
         </figure>
 

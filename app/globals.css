@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf9f6;
-  --surface: #f7f8fa;
-  --foreground: #080f1f;
-  --muted-foreground: #475569;
-  --border: #dce2ea;
-  --primary: #245bff;
-  --primary-foreground: #ffffff;
-  --accent: #49dfff;
-  --dark: #101c32;
-  --dark-foreground: #f7f8fa;
-  --dark-muted: #b6c2d6;
-  --dark-border: #2a3a58;
+  color-scheme: dark;
+  --background: #07111f;
+  --surface: #0d1b2e;
+  --foreground: #edf5ff;
+  --muted-foreground: #a4b5cb;
+  --border: #223750;
+  --primary: #57dcff;
+  --primary-foreground: #06121e;
+  --accent: #66f3d0;
+  --dark: #040914;
+  --dark-foreground: #eaf3ff;
+  --dark-muted: #a0b4cd;
+  --dark-border: #1d304a;
 }
 
 @theme inline {
@@ -40,12 +41,27 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse at 82% 4%, rgb(35 118 188 / 0.12), transparent 36rem),
+    radial-gradient(ellipse at 9% 48%, rgb(27 80 142 / 0.08), transparent 34rem);
   color: var(--foreground);
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+.hero-surface {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse at 76% 45%, rgb(29 126 197 / 0.2), transparent 36rem),
+    linear-gradient(132deg, #07111f 0%, #0a1a2e 54%, #07111f 100%);
+}
+
+::selection {
+  color: var(--primary-foreground);
+  background: var(--primary);
 }
 
 :focus-visible {
