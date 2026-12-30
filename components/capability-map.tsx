@@ -35,6 +35,7 @@ function Detail({ capability, tone }: { capability: Capability; tone: "dark" | "
               <li key={project.slug}>
                 <Link
                   href={`/projects/${project.slug}`}
+                  prefetch={false}
                   className={`inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline ${tone === "dark" ? "text-dark-foreground" : "text-primary"}`}
                 >
                   {project.title}

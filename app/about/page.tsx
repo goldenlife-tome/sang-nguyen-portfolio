@@ -35,11 +35,13 @@ export default function AboutPage() {
           <div className="lg:col-span-5 lg:col-start-8">
             <div className="overflow-hidden rounded-image bg-surface">
               <Image
-                src="/images/profile/Professional%20Portrait%20with%20Cool%20Rim%20Lighting.png"
+                src="/images/profile/professional-portrait.webp"
                 alt="Portrait of Sang Nguyen wearing glasses and a navy blazer over a light blue collared shirt"
                 width={1254}
                 height={1254}
                 sizes="(min-width: 1024px) 40vw, 100vw"
+                quality={75}
+                decoding="async"
                 className="h-auto w-full"
               />
             </div>

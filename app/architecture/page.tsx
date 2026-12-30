@@ -34,6 +34,8 @@ export default function ArchitecturePage() {
                       height={diagram.height}
                       priority={index === 0}
                       sizes="(min-width: 768px) 45vw, 100vw"
+                      quality={75}
+                      decoding="async"
                       className="h-auto w-full rounded-image border border-border"
                     />
                     <figcaption className="mt-3 flex flex-col gap-1">

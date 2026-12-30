@@ -9,7 +9,7 @@ Motion must explain an idea, guide attention or provide feedback. Never delay th
 - Use a restrained camera orbit and gentle pointer parallax only on pointer-capable larger screens. Do not obscure the headline or animate static imagery as if its parts were editable.
 - Expertise remains a semantic HTML capability map with CSS connectors. Foundations and connected capabilities are selectable; the mobile layout remains an accessible accordion.
 - Activate one capability at a time using click, tap or keyboard. Reveal its relevant skills and project links. Progressively disclose content; everything remains available in a no-motion mode.
-- Project covers: give each project its own factory layout and process motion; reserve the conveyor for document automation. Keep the shared art direction, subtle card hover/focus affordance, and conceptual-only disclosure.
+- Project covers: give each project a dedicated architecture composition derived from its case study. Reuse only the shared foundation, materials, camera orbit and annotation rail. Do not substitute a generic conveyor or central tower for the actual workflow.
 - Section entrances: restrained fades and 12–20px translation, once; no hiding if JS fails.
 - Contact: fast status and focus feedback for the local copy action.
 

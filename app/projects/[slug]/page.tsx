@@ -93,6 +93,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             height={architecture.height}
             loading="lazy"
             sizes="(min-width: 1440px) 1280px, 100vw"
+            quality={75}
+            decoding="async"
             className="h-auto w-full rounded-image border border-border"
           />
           <figcaption className="mt-3 text-sm text-muted-foreground">{project.architectureDisclosure}</figcaption>
