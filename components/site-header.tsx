@@ -31,6 +31,7 @@ export function SiteHeader() {
       <div className="container-page flex h-16 items-center justify-between gap-6">
         <Link
           href="/"
+          prefetch={false}
           className="font-display text-lg font-extrabold tracking-tight text-foreground"
           aria-label={`${SITE.name} — home`}
         >
@@ -45,6 +46,7 @@ export function SiteHeader() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={false}
                     aria-current={current ? "page" : undefined}
                     className={`relative rounded-control px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:text-primary ${
                       current ? "text-primary" : "text-foreground"
@@ -91,6 +93,7 @@ export function SiteHeader() {
                 <li key={item.href} className="border-b border-border/60 last:border-b-0">
                   <Link
                     href={item.href}
+                    prefetch={false}
                     aria-current={current ? "page" : undefined}
                     className={`flex min-h-12 items-center font-display text-lg font-semibold ${
                       current ? "text-primary" : "text-foreground"

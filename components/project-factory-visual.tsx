@@ -25,7 +25,15 @@ export function ProjectFactoryVisual({
   const container = useRef<HTMLDivElement>(null);
   const [nearViewport, setNearViewport] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const sceneLabel = PROJECT_SCENES[project.slug]?.label ?? "CONNECTED SYSTEMS";
+  const scene = PROJECT_SCENES[project.slug] ?? {
+    kind: "integration" as const,
+    accent: "#54dfff",
+    secondary: "#71ebc1",
+    label: "CONNECTED SYSTEMS",
+    nodes: ["SOURCE", "MIDDLEWARE", "WORKFLOW"] as const,
+    outcome: "CONNECTED ENTERPRISE",
+  };
+  const sceneLabel = scene.label;
 
   useEffect(() => {
     const element = container.current;
@@ -37,7 +45,7 @@ export function ProjectFactoryVisual({
 
     const observer = new IntersectionObserver(
       ([entry]) => setNearViewport(entry.isIntersecting),
-      {rootMargin: "96px"},
+      {rootMargin: "48px"},
     );
     observer.observe(element);
     const onVisibility = () => setPageVisible(document.visibilityState === "visible");
@@ -62,6 +70,28 @@ export function ProjectFactoryVisual({
         </div>
         <div className="absolute right-5 top-4 rounded-full border border-white/15 bg-slate-950/45 px-3 py-1 font-mono text-[8px] tracking-[0.16em] text-slate-200/80 sm:right-7 sm:top-6">
           DIGITAL OPERATIONS
+        </div>
+        <div className="absolute bottom-3 left-3 right-3 z-20 sm:bottom-5 sm:left-5 sm:right-5">
+          <div className="mb-2 flex justify-end">
+            <div className="rounded-md border border-white/15 bg-slate-950/85 px-2.5 py-1.5 backdrop-blur-md sm:px-3">
+              <p className="font-mono text-[7px] tracking-[0.16em] text-slate-300/75 sm:text-[8px]">REPORTED OUTCOME</p>
+              <p className="mt-0.5 text-[10px] font-semibold tracking-wide text-cyan-100 sm:text-xs">{scene.outcome}</p>
+            </div>
+          </div>
+          <ol className="grid grid-cols-3 gap-1.5 sm:gap-2">
+            {scene.nodes.map((node, index) => (
+              <li
+                key={node}
+                className="min-w-0 border-l-2 bg-slate-950/85 px-2 py-1.5 backdrop-blur-md sm:px-3 sm:py-2"
+                style={{ borderLeftColor: index === 1 ? scene.secondary : scene.accent }}
+              >
+                <p className="truncate font-mono text-[7px] tracking-[0.1em] text-slate-300/70 sm:text-[8px]">
+                  NODE {String(index + 1).padStart(2, "0")}
+                </p>
+                <p className="mt-0.5 truncate text-[9px] font-semibold text-slate-100 sm:text-[11px]">{node}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
       {nearViewport && pageVisible && (

@@ -24,6 +24,7 @@ export function ProjectCard({
         <h3 className="font-display text-2xl font-bold leading-tight tracking-tight text-balance">
           <Link
             href={`/projects/${project.slug}`}
+            prefetch={false}
             className="after:absolute after:inset-0 after:content-[''] hover:text-primary"
           >
             {project.title}

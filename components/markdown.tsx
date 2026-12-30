@@ -42,7 +42,7 @@ export function renderInline(text: string, keyPrefix = "i"): ReactNode[] {
         );
       } else {
         nodes.push(
-          <Link key={key} href={href} className="font-medium text-primary underline underline-offset-4">
+          <Link key={key} href={href} prefetch={false} className="font-medium text-primary underline underline-offset-4">
             {match[5]}
           </Link>,
         );

@@ -17,6 +17,7 @@ export function SiteFooter() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  prefetch={false}
                   className="inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-foreground hover:text-primary"
                 >
                   {item.label}

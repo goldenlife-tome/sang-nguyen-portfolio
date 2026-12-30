@@ -33,5 +33,7 @@ Sang Nguyen — Technology & Business Transformation Professional. Editorial sop
 ## Assets
 Use content/asset-manifest.json for browser URLs, dimensions, alt and disclosure. Use content/project-visuals.json to map projects and architecture diagrams to slugs. Supplied raster assets are local WebP; procedural 3D covers are conceptual artwork, never product screenshots. No remote stock images or fabricated proof.
 
+Procedural project covers use dedicated architecture compositions: invoice intake and validation, Dataverse and workflow stages, API gateways and endpoints, deployment pipelines, analytics models and dashboards, backend request stacks, agent networks, maintenance workflows, safety reporting, maritime operations and workplace systems. Shared glass materials and camera behavior do not replace project-specific topology.
+
 ## Performance and accessibility
 Use semantic landmarks, visible focus, clear contrast, a skip link, keyboard-operable interactions, smooth but nonessential motion, support reduced motion, responsive widths and readable content at 320px. Image reserve dimensions; hero priority only if LCP element; lazy-load non-critical images. Keep procedural WebGL to the hero and project covers; lazy-load scenes near the viewport, limit rendering work and honor reduced motion. Do not add video assets or paid dependencies.

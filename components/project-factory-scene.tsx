@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
 import { useRoundedBox } from "@/components/scene3d/paths";
 import { useStudioMaterials, type StudioMaterials } from "@/components/scene3d/materials";
 import { createClock, detectQuality } from "@/components/scene3d/quality";
 import { StudioEnvironment, type CausticPatch } from "@/components/scene3d/studio-environment";
 import type { QualitySettings, SceneClock } from "@/components/scene3d/types";
+import { ProjectArchitecture } from "./project-factory-architecture";
 import { PROJECT_SCENES, type SceneSpec } from "./project-factory-config";
 
 interface ProjectIdentity {
@@ -66,19 +68,19 @@ const CAMERA_PRESETS: Record<
   SceneSpec["kind"],
   { radius: number; height: number; target: number; start: number; speed: number }
 > = {
-  maintenance: { radius: 8.7, height: 4.2, target: 0.78, start: -0.28, speed: 0.065 },
-  safety: { radius: 9.2, height: 4.6, target: 0.82, start: 0.28, speed: -0.06 },
-  marine: { radius: 10, height: 4.5, target: 0.76, start: -0.24, speed: 0.05 },
-  tracker: { radius: 8.3, height: 3.7, target: 0.86, start: 0.16, speed: 0.045 },
-  workplace: { radius: 9.7, height: 4.2, target: 0.82, start: -0.2, speed: -0.045 },
-  integration: { radius: 8.6, height: 4.6, target: 0.95, start: 0.24, speed: 0.075 },
-  "power-platform": { radius: 8.6, height: 4.1, target: 0.85, start: -0.25, speed: -0.07 },
-  invoice: { radius: 9.1, height: 4, target: 0.7, start: 0.2, speed: 0.055 },
-  analytics: { radius: 8.9, height: 5, target: 0.95, start: -0.24, speed: -0.05 },
-  api: { radius: 8.3, height: 4.4, target: 0.84, start: 0.2, speed: 0.08 },
-  devops: { radius: 9.3, height: 4, target: 0.8, start: -0.2, speed: -0.065 },
-  backend: { radius: 9.2, height: 3.8, target: 0.8, start: 0.2, speed: 0.04 },
-  "ai-agent": { radius: 8.4, height: 4.7, target: 0.98, start: -0.24, speed: 0.09 },
+  maintenance: { radius: 8.7, height: 4.2, target: 0.78, start: -0.28, speed: 0.16 },
+  safety: { radius: 9.2, height: 4.6, target: 0.82, start: 0.28, speed: -0.14 },
+  marine: { radius: 10, height: 4.5, target: 0.76, start: -0.24, speed: 0.15 },
+  tracker: { radius: 8.3, height: 3.7, target: 0.86, start: 0.16, speed: 0.14 },
+  workplace: { radius: 9.7, height: 4.2, target: 0.82, start: -0.2, speed: -0.15 },
+  integration: { radius: 8.6, height: 4.6, target: 0.95, start: 0.24, speed: 0.16 },
+  "power-platform": { radius: 8.6, height: 4.1, target: 0.85, start: -0.25, speed: -0.15 },
+  invoice: { radius: 9.1, height: 4, target: 0.7, start: 0.2, speed: 0.15 },
+  analytics: { radius: 8.9, height: 5, target: 0.95, start: -0.24, speed: -0.14 },
+  api: { radius: 8.3, height: 4.4, target: 0.84, start: 0.2, speed: 0.16 },
+  devops: { radius: 9.3, height: 4, target: 0.8, start: -0.2, speed: -0.15 },
+  backend: { radius: 9.2, height: 3.8, target: 0.8, start: 0.2, speed: 0.14 },
+  "ai-agent": { radius: 8.4, height: 4.7, target: 0.98, start: -0.24, speed: 0.16 },
 };
 
 function OrbitCamera({
@@ -92,9 +94,8 @@ function OrbitCamera({
   const preset = CAMERA_PRESETS[kind];
 
   useFrame(({ clock }) => {
-    const sway = reducedMotion ? 0 : Math.sin(clock.elapsedTime * preset.speed) * 0.12;
-    const angle = preset.start + sway;
-    const height = preset.height + (reducedMotion ? 0 : Math.sin(clock.elapsedTime * 0.08) * 0.05);
+    const angle = preset.start + (reducedMotion ? 0 : clock.elapsedTime * preset.speed);
+    const height = preset.height + (reducedMotion ? 0 : Math.sin(clock.elapsedTime * 0.14) * 0.08);
     camera.position.set(Math.sin(angle) * preset.radius, height, Math.cos(angle) * preset.radius);
     camera.lookAt(0, preset.target, 0);
   });
@@ -1220,11 +1221,13 @@ function ProjectScene({
       </AssemblyStage>
 
       <AssemblyStage delay={0.32} reducedMotion={reducedMotion}>
-        <ProjectFeature spec={spec} reducedMotion={reducedMotion} materials={materials} quality={quality} />
-      </AssemblyStage>
-
-      <AssemblyStage delay={0.7} reducedMotion={reducedMotion}>
-        <FactoryLayout spec={spec} reducedMotion={reducedMotion} />
+        <ProjectArchitecture
+          spec={spec}
+          reducedMotion={reducedMotion}
+          materials={materials}
+          quality={quality}
+          clock={clock}
+        />
       </AssemblyStage>
     </>
   );
@@ -1263,11 +1266,14 @@ function FrameLimiter({ fps = 30 }: { fps?: number }) {
 export function ProjectFactoryScene({ project }: { project: ProjectIdentity }) {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [quality] = useState<QualitySettings>(() => detectQuality());
+  const [dpr, setDpr] = useState<[number, number]>([quality.dpr[0], quality.dpr[1]]);
   const spec = PROJECT_SCENES[project.slug] ?? {
     kind: "integration" as const,
     accent: "#54dfff",
     secondary: "#71ebc1",
     label: "CONNECTED SYSTEMS",
+    nodes: ["SOURCE", "MIDDLEWARE", "WORKFLOW"] as const,
+    outcome: "CONNECTED ENTERPRISE",
   };
 
   useEffect(() => {
@@ -1280,9 +1286,10 @@ export function ProjectFactoryScene({ project }: { project: ProjectIdentity }) {
 
   return (
     <Canvas
-      dpr={[quality.dpr[0], quality.dpr[1]]}
+      dpr={dpr}
       frameloop="demand"
       camera={{ position: [0, 4.1, 8.6], fov: 29, near: 0.1, far: 60 }}
+      resize={{ scroll: false }}
       gl={{
         antialias: quality.tier === "high",
         alpha: false,
@@ -1296,6 +1303,10 @@ export function ProjectFactoryScene({ project }: { project: ProjectIdentity }) {
         gl.transmissionResolutionScale = quality.transmissionScale;
       }}
     >
+      <PerformanceMonitor
+        onDecline={() => setDpr((current) => (current[1] > 1 ? [1, 1] : current))}
+        flipflops={2}
+      />
       {!reducedMotion && <FrameLimiter fps={quality.fpsCap ?? 30} />}
       <ProjectScene spec={spec} reducedMotion={reducedMotion} quality={quality} />
     </Canvas>

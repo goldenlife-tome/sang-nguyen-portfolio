@@ -83,6 +83,8 @@ body {
 
 @utility section-y {
   padding-block: clamp(4rem, 9vw, 8rem);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 @utility text-display {

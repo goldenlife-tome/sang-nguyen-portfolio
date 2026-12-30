@@ -2,11 +2,11 @@ import type { QualitySettings, SceneClock } from "./types";
 
 const HIGH: QualitySettings = {
   tier: "high",
-  dpr: [1, 1.35],
-  fpsCap: 30,
-  transmissionScale: 0.75,
+  dpr: [1, 1.15],
+  fpsCap: 18,
+  transmissionScale: 0.45,
   contactShadowResolution: 512,
-  envResolution: 128,
+  envResolution: 64,
   tubeRadialSegments: 12,
   tubeSegmentsPerUnit: 36,
   bevelSegments: 4,
@@ -16,10 +16,10 @@ const HIGH: QualitySettings = {
 const LOW: QualitySettings = {
   tier: "low",
   dpr: [1, 1],
-  fpsCap: 30,
-  transmissionScale: 0.35,
+  fpsCap: 12,
+  transmissionScale: 0.25,
   contactShadowResolution: 256,
-  envResolution: 96,
+  envResolution: 64,
   tubeRadialSegments: 6,
   tubeSegmentsPerUnit: 18,
   bevelSegments: 2,
@@ -31,7 +31,14 @@ export function detectQuality(): QualitySettings {
   const coarse = window.matchMedia("(pointer: coarse)").matches;
   const cores = navigator.hardwareConcurrency ?? 8;
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
-  return small || coarse || cores <= 4 || memory <= 4 ? LOW : HIGH;
+  const connection = (navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string };
+  }).connection;
+  const constrainedConnection =
+    connection?.saveData === true ||
+    connection?.effectiveType === "slow-2g" ||
+    connection?.effectiveType === "2g";
+  return small || coarse || cores <= 4 || memory <= 4 || constrainedConnection ? LOW : HIGH;
 }
 
 export function createClock(): SceneClock {
